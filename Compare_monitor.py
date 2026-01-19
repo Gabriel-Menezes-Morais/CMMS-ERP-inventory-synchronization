@@ -1,12 +1,12 @@
-from FuncBD import acessar_dados
+from database.FuncBD import acessar_dados
 import pandas as pd
 import os
 import json
 import logging
 import logging.config
-from CMMS_int import atualizar_extrato
+from service.CMMS_int import atualizar_extrato
 
-with open("log_config.json", "r") as f:
+with open("config/log_config.json", "r") as f:
     configLOG = json.load(f)
 
 logging.config.dictConfig(configLOG)
@@ -20,11 +20,11 @@ att = 0
 
 dados = []
 # Verifica se o arquivo pendentes.json está vazio ou não existe
-if os.path.getsize('pendentes.json') == 0:
+if os.path.getsize('util/pendentes.json') == 0:
     dados = []
 else:
     try:
-        with open('pendentes.json', 'r', encoding='utf-8') as f: # Abre o arquivo pendentes.json
+        with open('util/pendentes.json', 'r', encoding='utf-8') as f: # Abre o arquivo pendentes.json
             dados = json.load(f)
             
         if not dados:

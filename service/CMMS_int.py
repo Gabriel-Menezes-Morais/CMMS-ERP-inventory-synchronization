@@ -53,3 +53,7 @@ def atualizar_extrato(pedidos_concluidos):
         except requests.exceptions.RequestException as e:
             logger_Alerta.error(f"Erro ao conectar com a API para o item: {item}. Erro: {e}")
     return
+
+
+if __name__ == "__main__":
+    atualizar_extrato([[2,4,5]])
